@@ -1,0 +1,44 @@
+=== Lock Contention (2026-12-11T15:16:01-05:00) ===
+--- pg_stat_activity por estado y espera ---
+ state  | wait_event_type |  wait_event   | count 
+--------+-----------------+---------------+-------
+ active | Lock            | tuple         |     8
+ active | Lock            | transactionid |     2
+ active | Timeout         | PgSleep       |     2
+ idle   | Client          | ClientRead    |     2
+ active |                 |               |     1
+(5 rows)
+
+--- Queries activas / en espera ---
+ pid |    duration     | state  | wait_event_type |                                       left                                       
+-----+-----------------+--------+-----------------+----------------------------------------------------------------------------------
+ 615 | 00:00:07.114089 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 614 | 00:00:07.113765 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 616 | 00:00:05.610061 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 612 | 00:00:05.609584 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 609 | 00:00:04.097219 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 607 | 00:00:04.081178 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 608 | 00:00:02.56672  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 610 | 00:00:02.551846 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 613 | 00:00:01.067492 | active | Timeout         | SELECT pg_sleep($1)
+ 606 | 00:00:01.051642 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 611 | 00:00:01.047828 | active | Timeout         | SELECT pg_sleep($1)
+ 605 | 00:00:01.031767 | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 652 | 00:00:00        | active |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query,
+(13 rows)
+
+--- Bloqueos pendientes (pg_locks WHERE NOT granted) ---
+ pid |        relation         |        mode         | granted 
+-----+-------------------------+---------------------+---------
+ 610 | stress_inventario_locks | AccessExclusiveLock | f
+ 616 |                         | ShareLock           | f
+ 609 | stress_inventario_locks | AccessExclusiveLock | f
+ 611 | stress_inventario_locks | AccessExclusiveLock | f
+ 605 | stress_inventario_locks | AccessExclusiveLock | f
+ 608 | stress_inventario_locks | AccessExclusiveLock | f
+ 612 |                         | ShareLock           | f
+ 613 | stress_inventario_locks | AccessExclusiveLock | f
+ 606 | stress_inventario_locks | AccessExclusiveLock | f
+ 607 | stress_inventario_locks | AccessExclusiveLock | f
+(10 rows)
+

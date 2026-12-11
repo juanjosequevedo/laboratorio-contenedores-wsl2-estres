@@ -1,0 +1,49 @@
+==========================================
+FASE 4: DECISIONES DE GESTION Y OPTIMIZACION (2026-12-11T15:40:38-05:00)
+==========================================
+
+>>> 1. Medidas de control aplicadas al contenedor Jupyter y al notebook:
+  a) Limite de CPU y RAM (cgroups v2): docker update --cpus 1.0 --memory 3g --memory-swap 5g laboratorio-so-estres-jupyter-1
+  b) Ajuste de hiperparametros del notebook (Seccion 7.1 y 7.2): IMG_RESIZE=1500, NUM_WORKERS=0
+  c) Reduccion de prioridad de planificacion Linux: renice -n 10 -p <PID_python3>
+  d) Recuperacion de consultas bloqueadas/lentas en PostgreSQL: pg_cancel_backend(pid)
+
+laboratorio-so-estres-jupyter-1
+
+>>> 2. Aplicacion de renice -n 10 en vivo al proceso de entrenamiento:
+$ renice -n 10 -p 33433
+33433 (process ID) old priority 0, new priority 10
+    PID  NI %CPU %MEM   RSS COMMAND
+  33433  10 90.2  9.4 1533680 python3.12
+
+>>> 3. docker stats CON AMBAS CARGAS ACTIVAS BAJO OPTIMIZACION (muestra 1 - 2026-12-11T15:41:07-05:00):
+CONTAINER ID   NAME                                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+a511ac812b94   laboratorio-so-estres-jupyter-1      97.84%    1.672GiB / 3GiB       55.73%    1.01kB / 126B     564MB / 176kB     72
+9a75124beb70   laboratorio-so-estres-web-1          0.00%     19.54MiB / 15.47GiB   0.12%     2.47kB / 1.34kB   8.4MB / 4.1kB     25
+1e126b2c7246   laboratorio-so-estres-pgadmin-1      0.05%     267.5MiB / 15.47GiB   1.69%     1.71kB / 126B     148MB / 15.6MB    7
+1cfbcab1846d   laboratorio-so-estres-api-1          0.53%     32.29MiB / 15.47GiB   0.20%     99.8kB / 200kB    80.3MB / 0B       11
+741def269b36   laboratorio-so-estres-stress-web-1   110.45%   105.4MiB / 15.47GiB   0.67%     69.3MB / 62.5MB   41.2MB / 0B       11
+fc7eb781f42c   laboratorio-so-estres-db-1           818.25%   294.6MiB / 15.47GiB   1.86%     61.2MB / 69.1MB   88.7MB / 2.97GB   44
+
+>>> 4. docker stats CON AMBAS CARGAS ACTIVAS BAJO OPTIMIZACION (muestra 2 - 2026-12-11T15:41:25-05:00):
+CONTAINER ID   NAME                                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+a511ac812b94   laboratorio-so-estres-jupyter-1      101.84%   2.609GiB / 3GiB       86.98%    1.01kB / 126B     574MB / 446kB     72
+9a75124beb70   laboratorio-so-estres-web-1          0.00%     19.54MiB / 15.47GiB   0.12%     2.47kB / 1.34kB   8.4MB / 4.1kB     25
+1e126b2c7246   laboratorio-so-estres-pgadmin-1      0.04%     267.5MiB / 15.47GiB   1.69%     1.78kB / 126B     148MB / 15.6MB    7
+1cfbcab1846d   laboratorio-so-estres-api-1          0.01%     31.1MiB / 15.47GiB    0.20%     101kB / 202kB     80.3MB / 0B       11
+741def269b36   laboratorio-so-estres-stress-web-1   117.15%   114.3MiB / 15.47GiB   0.72%     71.1MB / 64.2MB   41.2MB / 0B       11
+fc7eb781f42c   laboratorio-so-estres-db-1           792.59%   282.9MiB / 15.47GiB   1.79%     62.8MB / 71MB     88.7MB / 2.97GB   44
+
+>>> 5. Procesos dentro de jupyter (docker top):
+PID                 NI                  %CPU                %MEM                COMMAND
+24110               0                   0.2                 0.6                 jupyter-lab
+33337               0                   17.9                0.6                 jupyter-nbconve
+33433               10                  95.3                16.5                python3.12
+
+>>> 6. Ejecucion de pg_cancel_backend sobre consultas > 2s:
+ pid  | cancelada | state  | wait_event_type |    duracion     
+------+-----------+--------+-----------------+-----------------
+ 3144 | t         | active | Lock            | 00:00:03.073574
+ 3129 | t         | active | Lock            | 00:00:03.072716
+(2 rows)
+

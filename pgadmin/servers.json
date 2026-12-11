@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Laboratorio WSL2",
+      "Group": "Laboratorio",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "laboratorio",
+      "Username": "administrador",
+      "SSLMode": "prefer"
+    }
+  }
+}

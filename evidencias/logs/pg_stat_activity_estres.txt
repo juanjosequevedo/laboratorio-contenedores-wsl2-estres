@@ -1,0 +1,58 @@
+=== Estres Simultaneo (t ~ 105s) (2026-12-11T15:31:48-05:00) ===
+--- pg_stat_activity por estado y espera ---
+        state        | wait_event_type |  wait_event   | count 
+---------------------+-----------------+---------------+-------
+ idle                | Client          | ClientRead    |    25
+ active              |                 |               |     7
+ active              | Lock            | tuple         |     3
+ active              | Lock            | transactionid |     2
+ active              | Timeout         | PgSleep       |     2
+ idle in transaction | Client          | ClientRead    |     1
+(6 rows)
+
+--- Queries activas / en espera ---
+ pid  |     duration     |        state        | wait_event_type |                                       left                                       
+------+------------------+---------------------+-----------------+----------------------------------------------------------------------------------
+ 2108 | 00:00:07.226616  | active              | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 2080 | 00:00:04.683292  | active              | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 2105 | 00:00:02.955217  | active              | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 2086 | 00:00:01.94577   | active              | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 2099 | 00:00:01.059485  | active              | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 2082 | 00:00:00.587759  | active              | Timeout         | SELECT pg_sleep($1)
+ 2100 | 00:00:00.109842  | active              | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 2115 | 00:00:00.020005  | idle in transaction | Client          |                                                                                 +
+      |                  |                     |                 |         UPDATE stress_inventario_locks                                          +
+      |                  |                     |                 |         SET reservado = reservado + 1,                                          +
+      |                  |                     |                 |  
+ 2331 | 00:00:00         | active              |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query,
+ 2083 | -00:00:00.009029 | active              |                 |                                                                                 +
+      |                  |                     |                 |       WITH pedidos_filtrados AS (                                               +
+      |                  |                     |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 2097 | -00:00:00.009435 | active              |                 |                                                                                 +
+      |                  |                     |                 |       WITH pedidos_filtrados AS (                                               +
+      |                  |                     |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 2107 | -00:00:00.01066  | active              |                 |                                                                                 +
+      |                  |                     |                 |       WITH pedidos_filtrados AS (                                               +
+      |                  |                     |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 2092 | -00:00:00.011501 | active              |                 |                                                                                 +
+      |                  |                     |                 |       WITH pedidos_filtrados AS (                                               +
+      |                  |                     |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 2095 | -00:00:00.012494 | active              |                 |                                                                                 +
+      |                  |                     |                 |       WITH pedidos_filtrados AS (                                               +
+      |                  |                     |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 2103 | -00:00:00.012747 | active              |                 |                                                                                 +
+      |                  |                     |                 |       WITH pedidos_filtrados AS (                                               +
+      |                  |                     |                 |         SELECT p.id, p.cliente_id, p.estado, 
+(15 rows)
+
+--- Bloqueos pendientes (pg_locks WHERE NOT granted) ---
+ pid  |        relation         |        mode         | granted 
+------+-------------------------+---------------------+---------
+ 2100 | stress_inventario_locks | AccessExclusiveLock | f
+ 2086 |                         | ShareLock           | f
+ 2099 | stress_inventario_locks | AccessExclusiveLock | f
+ 2096 | stress_inventario_locks | AccessExclusiveLock | f
+ 2105 |                         | ShareLock           | f
+ 2092 | stress_inventario_locks | AccessExclusiveLock | f
+(6 rows)
+

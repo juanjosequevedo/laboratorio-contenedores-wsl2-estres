@@ -1,0 +1,12 @@
+=== pg_stat_activity (Recuperacion tras 2 min - 2026-12-11T15:44:16-05:00) ===
+ state  | wait_event_type | wait_event | count 
+--------+-----------------+------------+-------
+ active |                 |            |     1
+ idle   | Client          | ClientRead |     2
+(2 rows)
+
+=== pg_locks NOT granted (Recuperacion) ===
+ pid | relation | mode | granted 
+-----+----------+------+---------
+(0 rows)
+

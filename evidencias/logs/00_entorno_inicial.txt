@@ -1,0 +1,25 @@
+=== Verificacion inicial del entorno (2026-12-11T15:13:06-05:00) ===
+$ docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+NAMES                                STATUS                   PORTS
+laboratorio-so-estres-web-1          Up 2 minutes             127.0.0.1:8080->80/tcp
+laboratorio-so-estres-pgadmin-1      Up 2 minutes             443/tcp, 127.0.0.1:5050->80/tcp
+laboratorio-so-estres-api-1          Up 2 minutes (healthy)   3000/tcp
+laboratorio-so-estres-stress-web-1   Up 2 minutes (healthy)   127.0.0.1:3001->3000/tcp
+laboratorio-so-estres-db-1           Up 2 minutes (healthy)   5432/tcp
+laboratorio-so-estres-jupyter-1      Up 2 minutes             127.0.0.1:8888->8888/tcp
+
+$ docker network ls
+NETWORK ID     NAME                                DRIVER    SCOPE
+edddb2caaecc   bridge                              bridge    local
+d8d16407ff97   host                                host      local
+266aa03d7522   laboratorio-so-estres_laboratorio   bridge    local
+7e0f6364c5ea   laboratorio-so_laboratorio          bridge    local
+ee2d2c95d9eb   none                                null      local
+
+$ free -h && nproc && df -h /
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi       9.0Gi        30Mi       5.4Gi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+CPU logicos (nproc): 24
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  8.7G  947G   1% /

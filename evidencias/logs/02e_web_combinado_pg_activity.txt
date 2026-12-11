@@ -1,0 +1,51 @@
+=== Web Combinado (2026-12-11T15:16:24-05:00) ===
+--- pg_stat_activity por estado y espera ---
+        state        | wait_event_type |  wait_event   | count 
+---------------------+-----------------+---------------+-------
+ idle                | Client          | ClientRead    |    34
+ active              | Lock            | tuple         |     4
+ active              | Lock            | transactionid |     2
+ idle in transaction | Client          | ClientRead    |     2
+ active              | Timeout         | VacuumDelay   |     1
+ active              |                 |               |     1
+(6 rows)
+
+--- Queries activas / en espera ---
+ pid |     duration     | state  | wait_event_type |                                       left                                       
+-----+------------------+--------+-----------------+----------------------------------------------------------------------------------
+ 712 | 00:00:11.442659  | active | Timeout         | autovacuum: VACUUM public.stress_pedidos
+ 704 | 00:00:06.017682  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 681 | 00:00:06.017506  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 685 | 00:00:04.298742  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 683 | 00:00:04.297118  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 684 | 00:00:02.661294  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 605 | 00:00:02.661207  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 608 | 00:00:00.986181  | active | Timeout         | SELECT pg_sleep($1)
+ 610 | 00:00:00.984555  | active | Timeout         | SELECT pg_sleep($1)
+ 694 | 00:00:00.842388  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 702 | 00:00:00.841509  | active | Lock            | SELECT id, reservado FROM stress_inventario_locks WHERE id = $1 FOR UPDATE
+ 741 | 00:00:00         | active |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query,
+ 690 | -00:00:00.006217 | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 691 | -00:00:00.006274 | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 680 | -00:00:00.006308 | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+(15 rows)
+
+--- Bloqueos pendientes (pg_locks WHERE NOT granted) ---
+ pid |        relation         |        mode         | granted 
+-----+-------------------------+---------------------+---------
+ 683 | stress_inventario_locks | AccessExclusiveLock | f
+ 606 | stress_inventario_locks | AccessExclusiveLock | f
+ 687 | stress_inventario_locks | AccessExclusiveLock | f
+ 605 | stress_inventario_locks | AccessExclusiveLock | f
+ 694 | stress_inventario_locks | AccessExclusiveLock | f
+ 702 |                         | ShareLock           | f
+ 685 | stress_inventario_locks | AccessExclusiveLock | f
+ 684 |                         | ShareLock           | f
+(8 rows)
+

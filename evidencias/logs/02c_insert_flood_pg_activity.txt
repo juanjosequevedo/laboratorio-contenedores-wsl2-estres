@@ -1,0 +1,45 @@
+=== Insert Flood (2026-12-11T15:15:16-05:00) ===
+--- pg_stat_activity por estado y espera ---
+ state  | wait_event_type | wait_event  | count 
+--------+-----------------+-------------+-------
+ active |                 |             |    11
+ idle   | Client          | ClientRead  |     2
+ active | Timeout         | VacuumDelay |     1
+(3 rows)
+
+--- Queries activas / en espera ---
+ pid |     duration     | state  | wait_event_type |                                       left                                       
+-----+------------------+--------+-----------------+----------------------------------------------------------------------------------
+ 537 | 00:00:04.310531  | active | LWLock          | autovacuum: VACUUM ANALYZE public.stress_pedidos
+ 379 | 00:00:00.107288  | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 443 | 00:00:00.105349  | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 444 | 00:00:00.103856  | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 446 | 00:00:00.093254  | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 442 | 00:00:00.07009   | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 381 | 00:00:00.049215  | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 377 | 00:00:00.046246  | active | LWLock          |                                                                                 +
+     |                  |        |                 |         INSERT INTO stress_pedidos (cliente_id, estado, total, notas)           +
+     |                  |        |                 |         S
+ 445 | 00:00:00.013325  | active | IO              | COMMIT
+ 386 | 00:00:00.005862  | active | LWLock          | COMMIT
+ 558 | 00:00:00         | active |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query,
+ 385 | -00:00:00.000238 | active | LWLock          | COMMIT
+(12 rows)
+
+--- Bloqueos pendientes (pg_locks WHERE NOT granted) ---
+ pid | relation | mode | granted 
+-----+----------+------+---------
+(0 rows)
+

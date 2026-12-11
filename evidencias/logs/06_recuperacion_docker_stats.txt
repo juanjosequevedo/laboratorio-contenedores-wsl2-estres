@@ -1,0 +1,7 @@
+CONTAINER ID   NAME                                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+a511ac812b94   laboratorio-so-estres-jupyter-1      0.00%     44.75MiB / 3GiB       1.46%     1.08kB / 126B     1.37GB / 739MB    1
+9a75124beb70   laboratorio-so-estres-web-1          0.00%     19.54MiB / 15.47GiB   0.12%     2.54kB / 1.34kB   8.4MB / 4.1kB     25
+1e126b2c7246   laboratorio-so-estres-pgadmin-1      0.04%     267.3MiB / 15.47GiB   1.69%     1.78kB / 126B     148MB / 15.6MB    7
+1cfbcab1846d   laboratorio-so-estres-api-1          0.00%     33.34MiB / 15.47GiB   0.21%     110kB / 221kB     80.3MB / 0B       11
+741def269b36   laboratorio-so-estres-stress-web-1   0.02%     86.96MiB / 15.47GiB   0.55%     74.6MB / 67.3MB   41.7MB / 0B       11
+fc7eb781f42c   laboratorio-so-estres-db-1           0.10%     175MiB / 15.47GiB     1.10%     65.9MB / 74.6MB   90.5MB / 2.97GB   8

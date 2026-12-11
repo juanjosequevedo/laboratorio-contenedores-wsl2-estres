@@ -1,0 +1,61 @@
+=== Query Flood (2026-12-11T15:14:46-05:00) ===
+--- pg_stat_activity por estado y espera ---
+ state  | wait_event_type | wait_event | count 
+--------+-----------------+------------+-------
+ active |                 |            |    17
+ idle   | Client          | ClientRead |     2
+(2 rows)
+
+--- Queries activas / en espera ---
+ pid |     duration     | state  | wait_event_type |                                       left                                       
+-----+------------------+--------+-----------------+----------------------------------------------------------------------------------
+ 389 | 00:00:00.132443  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 381 | 00:00:00.123539  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 379 | 00:00:00.116008  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 443 | 00:00:00.115831  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 385 | 00:00:00.089199  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 387 | 00:00:00.062744  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 446 | 00:00:00.027523  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 445 | 00:00:00.026698  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 444 | 00:00:00.014244  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 382 | 00:00:00.00991   | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 380 | 00:00:00.008039  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 490 | 00:00:00         | active |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query,
+ 386 | -00:00:00.00668  | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 388 | -00:00:00.010213 | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+ 383 | -00:00:00.020236 | active |                 |                                                                                 +
+     |                  |        |                 |       WITH pedidos_filtrados AS (                                               +
+     |                  |        |                 |         SELECT p.id, p.cliente_id, p.estado, 
+(15 rows)
+
+--- Bloqueos pendientes (pg_locks WHERE NOT granted) ---
+ pid | relation | mode | granted 
+-----+----------+------+---------
+(0 rows)
+

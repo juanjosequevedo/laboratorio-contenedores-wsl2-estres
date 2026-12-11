@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Monitor de recursos · Ingeniería de Sistemas · Univalle Tuluá</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="panel.js" defer></script>
+  </head>
+  <body data-modo="vivo">
+    <!-- Atmósfera con malla técnica y orbes de luz en movimiento -->
+    <div class="escena-fondo" aria-hidden="true">
+      <div class="malla-tech"></div>
+      <div class="orbe orbe-1"></div>
+      <div class="orbe orbe-2"></div>
+      <div class="orbe orbe-3"></div>
+    </div>
+
+    <header class="navbar">
+      <div class="wrap navbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="10.5" height="10.5" rx="3" fill="currentColor" opacity="0.95" />
+              <rect x="15.5" y="2" width="10.5" height="10.5" rx="3" fill="#38bdf8" opacity="0.82" />
+              <rect x="2" y="15.5" width="10.5" height="10.5" rx="3" fill="#10b981" opacity="0.82" />
+              <rect x="15.5" y="15.5" width="10.5" height="10.5" rx="3" fill="#f43f5e" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>Laboratorio de Contenedores</strong>
+            <span>Universidad del Valle · Sede Tuluá · Ingeniería de Sistemas</span>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <div class="status-pill" id="estado" role="status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="estado-texto">Conectando…</span>
+          </div>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="cambiar-tema"
+            aria-label="Cambiar entre tema oscuro y tema claro"
+            title="Cambiar tema claro / oscuro"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap main-grid">
+      <section class="hero reveal" style="--d: 0">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-pill">SO · WSL2 + DOCKER</span>
+            <span class="eyebrow-text">TELEMETRÍA DE CONTENEDORES EN TIEMPO REAL</span>
+          </div>
+          <h1>Monitor de <span class="texto-gradiente">recursos</span></h1>
+          <p class="hero-desc">
+            Muestreo continuo cada 5 segundos sobre el kernel Linux en WSL2 mediante Node.js
+            (Express), historial de 24 h en PostgreSQL y proxy inverso Nginx.
+          </p>
+        </div>
+
+        <div class="telemetry-strip glass-card" aria-label="Metadatos de conexión y ciclo de muestreo">
+          <div class="meta-cell">
+            <span class="meta-label">Última lectura</span>
+            <strong class="meta-value" id="ultima-lectura">Esperando muestra…</strong>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-cell">
+            <span class="meta-label">API / Base de datos</span>
+            <strong class="meta-value" id="nodo-api">Verificando /api/salud…</strong>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-cell meta-ciclo">
+            <div class="ciclo-head">
+              <span class="meta-label">Ciclo de muestreo</span>
+              <strong class="meta-value" id="conteo-muestras">— muestras · 5 s</strong>
+            </div>
+            <div class="ciclo-track" aria-hidden="true">
+              <span class="ciclo-fill" id="ciclo-progreso"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mode-banner glass-card reveal" id="aviso-modo" style="--d: 1" hidden></aside>
+
+      <section class="kpi-grid" aria-label="Indicadores de recursos del sistema">
+        <article class="kpi-card glass-card tilt-card is-active reveal" data-tarjeta="cpu" style="--d: 1" tabindex="0">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="kpi-top">
+            <div class="kpi-title">
+              <span class="kpi-icon cpu" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="6" y="6" width="12" height="12" rx="2.5"></rect>
+                  <rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect>
+                  <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+                </svg>
+              </span>
+              <div>
+                <h2>Procesador</h2>
+                <span class="kpi-scope">Kernel Linux · WSL2</span>
+              </div>
+            </div>
+            <span class="delta-pill" id="cpu-delta">5 s</span>
+          </div>
+
+          <div class="kpi-body">
+            <div class="kpi-reading">
+              <div class="kpi-value" id="cpu">—</div>
+              <span class="kpi-caption">Actividad global de CPU</span>
+            </div>
+            <div class="ring-wrap" aria-hidden="true">
+              <svg class="ring" viewBox="0 0 74 74">
+                <defs>
+                  <linearGradient id="grad-cpu" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="37" cy="37" r="29"></circle>
+                <circle class="ring-fill cpu" id="cpu-anillo" cx="37" cy="37" r="29"></circle>
+              </svg>
+              <span class="ring-tag">CPU</span>
+            </div>
+          </div>
+
+          <canvas class="sparkline" id="spark-cpu" aria-hidden="true"></canvas>
+
+          <div class="kpi-stats">
+            <div><span>Mín</span><strong id="cpu-min">—</strong></div>
+            <div><span>Prom</span><strong id="cpu-prom">—</strong></div>
+            <div><span>Máx</span><strong id="cpu-max">—</strong></div>
+          </div>
+
+          <p class="kpi-source">Fuente: /proc/stat (excluyendo idle e iowait)</p>
+        </article>
+
+        <article class="kpi-card glass-card tilt-card reveal" data-tarjeta="memoria" style="--d: 2" tabindex="0">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="kpi-top">
+            <div class="kpi-title">
+              <span class="kpi-icon memoria" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="6" width="18" height="12" rx="2.5"></rect>
+                  <path d="M7 10v4M12 10v4M17 10v4M6 18v3M10 18v3M14 18v3M18 18v3"></path>
+                </svg>
+              </span>
+              <div>
+                <h2>Memoria RAM</h2>
+                <span class="kpi-scope">Kernel Linux · WSL2</span>
+              </div>
+            </div>
+            <span class="delta-pill" id="memoria-delta">5 s</span>
+          </div>
+
+          <div class="kpi-body">
+            <div class="kpi-reading">
+              <div class="kpi-value" id="memoria">—</div>
+              <span class="kpi-caption">Memoria efectiva en uso</span>
+            </div>
+            <div class="ring-wrap" aria-hidden="true">
+              <svg class="ring" viewBox="0 0 74 74">
+                <defs>
+                  <linearGradient id="grad-memoria" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="37" cy="37" r="29"></circle>
+                <circle class="ring-fill memoria" id="memoria-anillo" cx="37" cy="37" r="29"></circle>
+              </svg>
+              <span class="ring-tag">RAM</span>
+            </div>
+          </div>
+
+          <canvas class="sparkline" id="spark-memoria" aria-hidden="true"></canvas>
+
+          <div class="kpi-stats">
+            <div><span>Mín</span><strong id="memoria-min">—</strong></div>
+            <div><span>Prom</span><strong id="memoria-prom">—</strong></div>
+            <div><span>Máx</span><strong id="memoria-max">—</strong></div>
+          </div>
+
+          <p class="kpi-source">Fuente: /proc/meminfo (MemTotal − MemAvailable)</p>
+        </article>
+
+        <article class="kpi-card glass-card tilt-card reveal" data-tarjeta="disco" style="--d: 3" tabindex="0">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="kpi-top">
+            <div class="kpi-title">
+              <span class="kpi-icon disco" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+                  <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+                  <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+                </svg>
+              </span>
+              <div>
+                <h2>Disco raíz</h2>
+                <span class="kpi-scope">Raíz / · Contenedor API</span>
+              </div>
+            </div>
+            <span class="delta-pill" id="disco-delta">5 s</span>
+          </div>
+
+          <div class="kpi-body">
+            <div class="kpi-reading">
+              <div class="kpi-value" id="disco">—</div>
+              <span class="kpi-caption">Bloques ocupados en /</span>
+            </div>
+            <div class="ring-wrap" aria-hidden="true">
+              <svg class="ring" viewBox="0 0 74 74">
+                <defs>
+                  <linearGradient id="grad-disco" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#f97316" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="37" cy="37" r="29"></circle>
+                <circle class="ring-fill disco" id="disco-anillo" cx="37" cy="37" r="29"></circle>
+              </svg>
+              <span class="ring-tag">SSD</span>
+            </div>
+          </div>
+
+          <canvas class="sparkline" id="spark-disco" aria-hidden="true"></canvas>
+
+          <div class="kpi-stats">
+            <div><span>Mín</span><strong id="disco-min">—</strong></div>
+            <div><span>Prom</span><strong id="disco-prom">—</strong></div>
+            <div><span>Máx</span><strong id="disco-max">—</strong></div>
+          </div>
+
+          <p class="kpi-source">Fuente: statfs('/') (raíz del contenedor API)</p>
+        </article>
+      </section>
+
+      <section class="chart-card glass-card reveal" style="--d: 4" aria-labelledby="titulo-grafica">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="chart-header">
+          <div>
+            <h2 id="titulo-grafica">Historial temporal de uso</h2>
+            <p id="subtitulo-grafica">
+              Curva interactiva en tiempo real · Pasa el cursor o toca la gráfica para inspeccionar cada instante
+            </p>
+          </div>
+          <div class="chart-controls">
+            <div class="segmented" id="selector-series" role="group" aria-label="Serie visible">
+              <span class="segmented-pill" id="pildora-activa" aria-hidden="true"></span>
+              <button type="button" data-serie="cpu" aria-pressed="true">
+                <i class="dot cpu"></i>CPU
+              </button>
+              <button type="button" data-serie="memoria" aria-pressed="false">
+                <i class="dot memoria"></i>Memoria
+              </button>
+              <button type="button" data-serie="disco" aria-pressed="false">
+                <i class="dot disco"></i>Disco
+              </button>
+              <button type="button" data-serie="todas" aria-pressed="false">
+                Todas
+              </button>
+            </div>
+            <button
+              type="button"
+              class="scale-btn"
+              id="alternar-escala"
+              aria-pressed="false"
+              title="Alternar entre escala ajustada al rango y escala completa 0 a 100 %"
+            >
+              Escala: Auto
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="escenario-grafica">
+          <canvas
+            id="trazo"
+            role="img"
+            aria-label="Gráfica temporal de recursos del sistema en porcentaje"
+          ></canvas>
+          <div class="tooltip" id="globo" hidden></div>
+        </div>
+
+        <div class="chart-footer">
+          <span id="intervalo" class="mono-meta">Esperando la primera lectura…</span>
+          <span id="detalle-serie" class="mono-meta"></span>
+        </div>
+      </section>
+
+      <section class="bento-bottom reveal" style="--d: 5" aria-label="Equipo de trabajo y topología Docker">
+        <section class="info-card glass-card" aria-labelledby="titulo-equipo">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-head">
+            <div>
+              <span class="section-tag">IDENTIFICACIÓN ACADÉMICA</span>
+              <h2 id="titulo-equipo">Equipo de trabajo</h2>
+            </div>
+            <span class="badge-subtle">Univalle · Sede Tuluá</span>
+          </div>
+          <p class="program-line" id="programa">Ingeniería de Sistemas · Sede Tuluá · Universidad del Valle</p>
+          <div id="equipo-lista" class="team-list" aria-live="polite"></div>
+          <div class="academic-meta">
+            <div><span>Institución</span><strong>Universidad del Valle · Sede Tuluá</strong></div>
+            <div><span>Programa</span><strong>Ingeniería de Sistemas</strong></div>
+            <div><span>Asignatura</span><strong>Sistemas Operativos</strong></div>
+            <div><span>Entorno</span><strong>WSL2 Ubuntu · Docker Compose</strong></div>
+          </div>
+        </section>
+
+        <section class="info-card glass-card" aria-labelledby="titulo-servicios">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-head">
+            <div>
+              <span class="section-tag">TOPOLOGÍA DOCKER COMPOSE</span>
+              <h2 id="titulo-servicios">Flujo de los 5 contenedores</h2>
+            </div>
+            <span class="badge-subtle">Red bridge: laboratorio</span>
+          </div>
+
+          <!-- Diagrama animado del tráfico entre contenedores -->
+          <div class="topology-box" aria-hidden="true">
+            <svg class="topology-svg" viewBox="0 0 560 112" fill="none">
+              <!-- Rutas de conexión -->
+              <path id="ruta-web-api" class="topo-line" d="M98 34 H210" />
+              <path id="ruta-api-db" class="topo-line" d="M318 34 H430" />
+              <path id="ruta-jup-api" class="topo-line topo-line-alt" d="M264 78 V52" />
+              <path id="ruta-pga-db" class="topo-line topo-line-alt" d="M484 78 V52" />
+
+              <!-- Partículas de datos viajando en tiempo real -->
+              <circle class="packet p-cpu" r="3.2">
+                <animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#ruta-web-api" /></animateMotion>
+              </circle>
+              <circle class="packet p-mem" r="3.2">
+                <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.4s"><mpath href="#ruta-api-db" /></animateMotion>
+              </circle>
+              <circle class="packet p-disk" r="2.8">
+                <animateMotion dur="2.8s" repeatCount="indefinite" begin="0.8s"><mpath href="#ruta-jup-api" /></animateMotion>
+              </circle>
+              <circle class="packet p-mem" r="2.8">
+                <animateMotion dur="3.1s" repeatCount="indefinite" begin="1.1s"><mpath href="#ruta-pga-db" /></animateMotion>
+              </circle>
+
+              <!-- Nodos -->
+              <g class="topo-node">
+                <rect x="10" y="14" width="88" height="40" rx="10" />
+                <text x="54" y="31" text-anchor="middle" class="tn-title">Nginx</text>
+                <text x="54" y="45" text-anchor="middle" class="tn-sub">:8080</text>
+              </g>
+              <g class="topo-node topo-node-core">
+                <rect x="210" y="14" width="108" height="40" rx="10" />
+                <text x="264" y="31" text-anchor="middle" class="tn-title">Express API</text>
+                <text x="264" y="45" text-anchor="middle" class="tn-sub">api:3000</text>
+              </g>
+              <g class="topo-node">
+                <rect x="430" y="14" width="114" height="40" rx="10" />
+                <text x="487" y="31" text-anchor="middle" class="tn-title">PostgreSQL</text>
+                <text x="487" y="45" text-anchor="middle" class="tn-sub">db:5432</text>
+              </g>
+              <g class="topo-node topo-node-sub">
+                <rect x="206" y="76" width="116" height="30" rx="8" />
+                <text x="264" y="95" text-anchor="middle" class="tn-sub">JupyterLab :8888</text>
+              </g>
+              <g class="topo-node topo-node-sub">
+                <rect x="430" y="76" width="114" height="30" rx="8" />
+                <text x="487" y="95" text-anchor="middle" class="tn-sub">pgAdmin :5050</text>
+              </g>
+            </svg>
+          </div>
+
+          <ul class="service-list">
+            <li>
+              <div class="svc-left">
+                <span class="svc-dot on" aria-hidden="true"></span>
+                <div>
+                  <strong>web · Nginx</strong>
+                  <span>Proxy inverso y panel estático</span>
+                </div>
+              </div>
+              <span class="svc-endpoint">127.0.0.1:8080</span>
+            </li>
+            <li>
+              <div class="svc-left">
+                <span class="svc-dot on" aria-hidden="true"></span>
+                <div>
+                  <strong>api · Node.js + Express</strong>
+                  <span>Muestreo Linux y endpoints JSON</span>
+                </div>
+              </div>
+              <div class="svc-links">
+                <a class="svc-link" href="/api/salud">/api/salud ↗</a>
+                <a class="svc-link" href="/api/metricas">/api/metricas ↗</a>
+              </div>
+            </li>
+            <li>
+              <div class="svc-left">
+                <span class="svc-dot on" aria-hidden="true"></span>
+                <div>
+                  <strong>db · PostgreSQL 17</strong>
+                  <span>Base laboratorio · retención 24 h · rol monitor</span>
+                </div>
+              </div>
+              <span class="svc-endpoint">db:5432</span>
+            </li>
+            <li>
+              <div class="svc-left">
+                <span class="svc-dot on" aria-hidden="true"></span>
+                <div>
+                  <strong>pgadmin · pgAdmin 4</strong>
+                  <span>Consola SQL registrada a db:5432</span>
+                </div>
+              </div>
+              <a class="svc-link" href="http://localhost:5050" target="_blank" rel="noopener">localhost:5050 ↗</a>
+            </li>
+            <li>
+              <div class="svc-left">
+                <span class="svc-dot on" aria-hidden="true"></span>
+                <div>
+                  <strong>jupyter · JupyterLab</strong>
+                  <span>Cuaderno Python recursos.ipynb</span>
+                </div>
+              </div>
+              <a class="svc-link" href="http://localhost:8888/lab" target="_blank" rel="noopener">localhost:8888 ↗</a>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>CPU y RAM reflejan el kernel Linux en WSL2 · Disco refleja la raíz (/) de la API · Historial de 24 h en PostgreSQL</span>
+        <a href="https://github.com/juanjosequevedo/laboratorio-contenedores-wsl2" target="_blank" rel="noopener">
+          Repositorio en GitHub ↗
+        </a>
+      </footer>
+    </main>
+  </body>
+</html>
