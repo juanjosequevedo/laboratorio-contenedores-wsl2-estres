@@ -11,7 +11,7 @@ Mini-proyecto experimental de gestión de procesos, monitoreo de recursos y opti
 
 ### Entregables incluidos en este repositorio
 - **E1 / E3 — Código fuente y repositorio:** PulseShop StressLab, Docker Compose, JupyterLab y registros de la práctica.
-- **E2 — Video final:** [grabación narrada de ambos integrantes, 10 minutos](docs/PulseShop-Final.mp4), con el [guion de las ocho escenas](docs/Guion-Video-YouTube.md).
+- **E2 — Video final:** [grabación narrada de ambos integrantes, 10 minutos](docs/PulseShop-Final.mp4).
 - **E4 — Informe técnico IEEE:** [versión final de 5 páginas](docs/Informe-Tecnico-IEEE.pdf).
 - **E5 — Evidencias de monitoreo:** [informe final de 35 páginas](docs/Evidencias-Monitoreo.pdf), con capturas y registros de los ensayos A y B en [evidencias/A](evidencias/A/) y [evidencias/B](evidencias/B/).
 - **Notebook original del docente:** [material de referencia](jupyter/material_referencia/training_ai_model_docente.ipynb).
