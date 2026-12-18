@@ -1,0 +1,9 @@
+services:
+  jupyter:
+    environment:
+      STRESS_IMG_RESIZE: "1500"
+      STRESS_NUM_IMAGES: "10"
+      STRESS_EPOCHS: "90"
+      STRESS_NUM_WORKERS: "0"
+      STRESS_MAX_SECONDS: "460"
+      STRESS_TORCH_THREADS: "6"

@@ -1,0 +1,47 @@
+Linux 6.18.58.1-microsoft-standard-WSL2 (MSI) 	12/11/26 	_x86_64_	(24 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           4.98    0.29    1.42    0.21    0.00   93.09
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              1.43    306.57     0.79  35.45    0.51   213.83    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.07
+sdb              0.22     11.88     0.16  42.45    0.59    53.94    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.01
+sdc              0.17      3.55     0.00   0.00    0.16    20.94    0.00      0.01     0.00   0.00    2.00     2.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    2.00    0.00   0.00
+sdd             21.56   2080.31    12.29  36.31    0.81    96.48   66.04   9323.09   298.73  81.90   21.50   141.17    1.95    559.01     0.06   2.88    0.24   286.65   15.80    1.72    1.46   5.04
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          24.41    0.00   14.67    0.69    0.00   60.23
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sdd              0.00      0.00     0.00   0.00    0.00     0.00  146.77  88421.89    47.76  24.55    2.03   602.47    0.00      0.00     0.00   0.00    0.00     0.00   58.71    1.17    0.37  19.30
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          23.74    0.00   13.76    1.10    0.00   61.39
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sdd              0.00      0.00     0.00   0.00    0.00     0.00  142.00  73112.00    40.00  21.98    5.36   514.87    0.00      0.00     0.00   0.00    0.00     0.00   52.00    1.36    0.83  29.20
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          25.08    0.00   15.73    0.69    0.00   58.50
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sdd              5.00     64.00     0.00   0.00    0.40    12.80  133.00  78344.00    52.50  28.30    2.61   589.05    0.00      0.00     0.00   0.00    0.00     0.00   49.50    1.40    0.42  21.60
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          23.51    0.00   15.84    0.72    0.00   59.94
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sdd              5.00     20.00     0.00   0.00    0.50     4.00  133.00  70590.00    58.50  30.55    2.06   530.75    0.50      2.00     0.00   0.00    0.00     4.00   54.50    1.48    0.36  19.20
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          29.95    0.00   19.67    0.66    0.00   49.72
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sdd             24.00    440.00     0.00   0.00    0.58    18.33  181.50  60270.00    49.50  21.43    3.44   332.07    0.00      0.00     0.00   0.00    0.00     0.00   47.00    1.41    0.70  20.00
+
+

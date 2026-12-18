@@ -1,0 +1,7 @@
+NAME                                 CPU %     MEM USAGE / LIMIT     BLOCK I/O
+laboratorio-so-estres-jupyter-1      0.84%     167.2MiB / 15.27GiB   0B / 217kB
+laboratorio-so-estres-web-1          0.00%     10.17MiB / 15.27GiB   0B / 4.1kB
+laboratorio-so-estres-pgadmin-1      0.02%     239.4MiB / 15.27GiB   0B / 15.1MB
+laboratorio-so-estres-stress-web-1   111.24%   111.9MiB / 15.27GiB   0B / 0B
+laboratorio-so-estres-api-1          0.02%     20.96MiB / 15.27GiB   0B / 0B
+laboratorio-so-estres-db-1           6.78%     72.13MiB / 15.27GiB   0B / 98.9MB

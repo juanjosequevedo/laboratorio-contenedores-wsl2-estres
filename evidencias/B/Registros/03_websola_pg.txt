@@ -1,0 +1,10 @@
+ state  | wait_event_type | wait_event | count 
+--------+-----------------+------------+-------
+ idle   | Client          | ClientRead |    20
+ active |                 |            |     1
+(2 rows)
+
+ pid | relation | mode | granted 
+-----+----------+------+---------
+(0 rows)
+

@@ -1,0 +1,2 @@
+timestamp,epoch,batch,loss,batch_time_s,cpu_pct,ram_pct,ram_used_gb,proc_rss_gb
+2026-12-11T20:41:42,1,1,2.3301,34.746,44.6,29.3,4.17,2.95

@@ -1,0 +1,17 @@
+ state  | wait_event_type |  wait_event   | count 
+--------+-----------------+---------------+-------
+ idle   | Client          | ClientRead    |     5
+ active | Lock            | transactionid |     2
+ active | Lock            | tuple         |     2
+ active | Timeout         | PgSleep       |     2
+ active |                 |               |     1
+(5 rows)
+
+ pid  |        relation         |        mode         | granted 
+------+-------------------------+---------------------+---------
+  818 | stress_inventario_locks | AccessExclusiveLock | f
+ 1256 |                         | ShareLock           | f
+  825 | stress_inventario_locks | AccessExclusiveLock | f
+ 1255 |                         | ShareLock           | f
+(4 rows)
+

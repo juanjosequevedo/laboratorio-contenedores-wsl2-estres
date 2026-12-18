@@ -10,10 +10,11 @@
 Mini-proyecto experimental de gestión de procesos, monitoreo de recursos y optimización en Linux (Ubuntu WSL2 + Docker Compose). Extiende el entorno base del laboratorio ([laboratorio-contenedores-wsl2](https://github.com/juanjosequevedo/laboratorio-contenedores-wsl2), respaldado en `docker-compose.base.yml.bak`) agregando la aplicación original **PulseShop StressLab** en **Next.js 14 (App Router + TypeScript + driver nativo `pg`)** y actualizando **JupyterLab** con **PyTorch 2.6.0 (CPU)**, `psutil` y el cuaderno `training_ai_model.ipynb` para ejecutar pruebas de saturación simultánea y mitigación controlada.
 
 ### Entregables incluidos en este repositorio
-- **E1 / E3 — Código fuente y repositorio:** aplicación `stress-web/` + `docker-compose.yml` + `jupyter/training_ai_model.ipynb` + `scripts/`.
-- **E4 — Informe técnico en formato IEEE (5 páginas, doble columna):** [docs/Informe-Tecnico-IEEE.pdf](docs/Informe-Tecnico-IEEE.pdf)
-- **E5 — Informe detallado de evidencias de monitoreo (PDF) + registros `.txt` y `.csv`:** [docs/Evidencias-Monitoreo.pdf](docs/Evidencias-Monitoreo.pdf) y carpeta [evidencias/logs/](evidencias/logs/) (incluyendo `vmstat_estres.txt`, `iostat_estres.txt`, `docker_stats_estres.txt`, `pg_stat_activity_estres.txt` y `05_optimizacion_resultados.txt`).
-- **E2 — Guion estructurado para el video de YouTube (≥ 10 min, 8 escenas):** [docs/Guion-Video-YouTube.md](docs/Guion-Video-YouTube.md)
+- **E1 / E3 — Código fuente y repositorio:** PulseShop StressLab, Docker Compose, JupyterLab y registros de la práctica.
+- **E2 — Video final:** [grabación narrada de ambos integrantes, 10 minutos](docs/PulseShop-Final.mp4), con el [guion de las ocho escenas](docs/Guion-Video-YouTube.md).
+- **E4 — Informe técnico IEEE:** [versión final de 5 páginas](docs/Informe-Tecnico-IEEE.pdf).
+- **E5 — Evidencias de monitoreo:** [informe final de 35 páginas](docs/Evidencias-Monitoreo.pdf), con capturas y registros de los ensayos A y B en [evidencias/A](evidencias/A/) y [evidencias/B](evidencias/B/).
+- **Notebook original del docente:** [material de referencia](jupyter/material_referencia/training_ai_model_docente.ipynb).
 
 [Vista pública de las evidencias](https://pulseshop-b84.pages.dev/). Para ejecutar el generador en vivo, sigue los pasos de Docker Compose en este documento.
 
@@ -148,6 +149,8 @@ sudo docker compose exec -T db psql -U administrador -d laboratorio \
 
 ## Resumen de resultados experimentales reales
 
+### Ensayo A — 24 CPU lógicas y optimización combinada
+
 | Escenario | CPU global (`vmstat`) | Cola `r` (prom/máx) | RAM sistema | `jupyter` CPU / RAM | HTTP Lat. / ops/s | Query Lat. / ops/s | IA Batch prom |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **0. Baseline** | 0,7% | 0,0 / 0 | 1,37 GB (8,6%) | 0,0% / 90 MiB | — / 0,0 | — / 0,0 | — |
@@ -156,6 +159,26 @@ sudo docker compose exec -T db psql -U administrador -d laboratorio \
 | **3. Simultáneo (>6 min)** | **89,5% (pico 95%)** | **24,7 / 36** | **9,43 GB (57,6%)** | **1311% / 6,96 GiB** | **711,1 ms / 27,7** | **658,0 ms / 16,7** | **2,29 s** |
 | **4. Optimizado (en vivo)** | **44,9%** | **10,1 / 15** | **4,60 GB (29,0%)** | **99,8% / 2,61 GiB** | **262,4 ms / 68,0** | **285,3 ms / 37,8** | **34,75 s** |
 | **5. Recuperación (2 min)** | 0,3% | 0,1 / 1 | 1,43 GB (9,0%) | 0,0% / 45 MiB | — / 0,0 | — / 0,0 | — |
+
+### Ensayo B — 12 CPU lógicas y perfil de la grabación final
+
+Esta sesión independiente usa el perfil de Docker Compose incluido en video.override.yml. La única intervención registrada fue limitar Jupyter a una CPU. Sus métricas corresponden al equipo de 12 CPU lógicas y se presentan aparte del ensayo A.
+
+Para repetir la configuración del video desde la raíz del repositorio:
+
+```bash
+docker compose -f docker-compose.yml -f video.override.yml up -d --build
+```
+
+| Escenario | CPU global | RAM del sistema | Sesiones total / activas / lock | HTTP ms / ops por segundo | Tiempo IA por lote |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Simultáneo sin cuota | 53,5% | 35,2% | 19 / 3 / 0 | 112,4 / 128,5 | 1,02 s |
+| Cuota de 1 CPU para Jupyter | 33,0% | 29,9% | 20 / 3 / 0 | 130,6 / 111,5 | 3,12 s |
+| Recuperación | 7,0% | 29,0% | 5 / 3 / 0 | — / 0 | — |
+
+Para comparar ventanas HTTP de igual duración, la latencia bajó de 169,3 ms en los últimos 46 segundos antes de la cuota a 130,6 ms después de aplicarla. En esos escenarios el tiempo del lote de IA pasó de 1,02 s a 3,12 s. El informe registra la duración distinta de otras ventanas.
+
+El archivo original del docente se conserva junto al cuaderno adaptado. El entrenamiento documentado utiliza el cuaderno adaptado del laboratorio.
 
 ### Evidencias destacadas
 
